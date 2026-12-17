@@ -15,12 +15,19 @@ A dual-app Android solution for managing barbershop bookings and operations, bui
 
 ## ⬇️ Download & Install (APK)
 
-Pre-built signed APKs for both apps are available on the **[GitHub Releases](https://github.com/NATIOPIA10/BarberShop/releases)** page:
+Download the latest signed Android APKs directly:
 
-1. Open [Releases](https://github.com/NATIOPIA10/BarberShop/releases) on your Android device.
-2. Download the **Customer** and/or **Barber** `.apk` asset from the latest release.
-3. Allow installation from unknown sources if prompted by Android, then open the APK to install.
+| App | Download |
+| :--- | :--- |
+| **BarberShop Customer** | [📲 Download Customer APK](https://github.com/NATIOPIA10/BarberShop/releases/latest/download/customer-app-release.apk) |
+| **BarberShop Barber** | [📲 Download Barber APK](https://github.com/NATIOPIA10/BarberShop/releases/latest/download/barber-app-release.apk) |
 
+> **All releases:** [View on GitHub Releases](https://github.com/NATIOPIA10/BarberShop/releases)
+
+### Installation Steps
+1. Tap the download link for the app you need on your Android phone.
+2. When prompted, allow **"Install unknown apps"** for your browser/file manager.
+3. Open the downloaded `.apk` file and tap **Install**.
 ---
 
 ## 🛠️ Project Structure
@@ -32,3 +39,12 @@ BarberShop/
 ├── gradle/            # Gradle wrapper & version catalog
 ├── build.gradle.kts   # Top-level Gradle configuration
 └── settings.gradle.kts
+---
+
+### How to add & push it to GitHub
+1. Create a file named `README.md` inside `C:\Users\user\Downloads\BarberShop-skeleton\BarberShop\` and paste the content above into it.
+2. Run these commands in PowerShell inside that folder:
+   ```powershell
+   git add README.md
+   git commit -m "Add professional README"
+   git push origin main
