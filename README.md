@@ -41,10 +41,4 @@ BarberShop/
 └── settings.gradle.kts
 ---
 
-### How to add & push it to GitHub
-1. Create a file named `README.md` inside `C:\Users\user\Downloads\BarberShop-skeleton\BarberShop\` and paste the content above into it.
-2. Run these commands in PowerShell inside that folder:
-   ```powershell
-   git add README.md
-   git commit -m "Add professional README"
-   git push origin main
+
