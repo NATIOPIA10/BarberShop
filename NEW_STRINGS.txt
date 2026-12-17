@@ -1,0 +1,9 @@
+Add these lines inside <resources> ... </resources>
+
+--- barber-app/src/main/res/values/strings.xml ---
+<string name="today_earned_birr">Earned (birr)</string>
+
+--- customer-app/src/main/res/values/strings.xml ---
+<string name="home_book_sub">Choose a style and a time that suits you</string>
+<string name="home_queue_sub">Walk in and wait for your turn</string>
+<string name="home_my_bookings_sub">See, change or cancel your bookings</string>

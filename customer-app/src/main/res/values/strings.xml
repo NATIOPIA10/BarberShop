@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+    <string name="retry">Try again</string>
+    <string name="error_load">Could not load. Check your internet and try again.</string>
+
+    <string name="home_open">Open today</string>
+    <string name="home_closed">Closed today</string>
+    <string name="home_call">Call</string>
+    <string name="home_book">Book a slot</string>
+    <string name="home_book_sub">Choose a style and a time that suits you</string>
+    <string name="home_queue_sub">Walk in and wait for your turn</string>
+    <string name="home_my_bookings_sub">See, change or cancel your bookings</string>
+    <string name="home_unavailable">Shop information is unavailable. Check your internet.</string>
+
+    <string name="styles_title">Choose a style</string>
+    <string name="styles_empty">No styles available yet.</string>
+    <string name="style_price_format">%1$d birr</string>
+    <string name="style_duration_format">%1$d min</string>
+
+    <string name="time_title">Pick a time</string>
+    <string name="time_no_slots">No free times this day. Try another day.</string>
+    <string name="time_closed">The shop is closed this day.</string>
+    <string name="time_no_hours">The shop has not set its working hours yet.</string>
+
+    <string name="confirm_title">Confirm booking</string>
+    <string name="confirm_name">Your name</string>
+    <string name="confirm_phone">Phone number</string>
+    <string name="confirm_button">Confirm booking</string>
+    <string name="error_name">Enter your name.</string>
+    <string name="error_phone">Enter a valid phone number.</string>
+    <string name="error_slot_taken">Sorry, that time was just taken. Please pick another time.</string>
+    <string name="error_no_internet">No internet connection. Try again.</string>
+    <string name="error_failed">Could not book. Try again.</string>
+    <string name="pick_another">Pick another time</string>
+
+    <string name="success_title">Booking confirmed</string>
+    <string name="success_hint">Please arrive a few minutes early.</string>
+    <string name="success_home">Back to home</string>
+
+    <string name="time_closed_today">The shop is closed today, so booking for today is not possible. Please pick another day.</string>
+    <string name="home_my_bookings">My bookings</string>
+    <string name="success_my_bookings">View my bookings</string>
+
+    <string name="my_bookings_title">My bookings</string>
+    <string name="tab_upcoming">Upcoming</string>
+    <string name="tab_past">Past</string>
+    <string name="bookings_empty_upcoming">You have no upcoming bookings.</string>
+    <string name="bookings_empty_past">No past bookings.</string>
+
+    <string name="status_booked">Booked</string>
+    <string name="status_arrived">Arrived</string>
+    <string name="status_in_service">In service</string>
+    <string name="status_done">Done</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_no_show">No-show</string>
+
+    <string name="booking_title">Booking</string>
+    <string name="booking_not_found">Booking not found.</string>
+    <string name="booking_call_shop">Call the shop</string>
+    <string name="booking_cancel">Cancel booking</string>
+    <string name="booking_cancel_title">Cancel this booking?</string>
+    <string name="booking_cancel_message">Your time will be given to other customers.</string>
+    <string name="booking_keep">Keep booking</string>
+    <string name="booking_cancel_closed">It is too late to cancel in the app. Please call the shop.</string>
+    <string name="error_cancel">Could not cancel. Check your internet and try again.</string>
+
+    <string name="home_join_queue">Join the queue</string>
+    <string name="home_in_queue">You are in the queue: #%1$d</string>
+    <string name="home_view_queue">Tap to see your place</string>
+    <string name="queue_unavailable_closed">The shop is closed today, so the queue is not available.</string>
+    <string name="queue_unavailable_paused">The barber has paused the queue for now.</string>
+    <string name="queue_unavailable_hours">The queue is open only during opening hours. You can still book a time.</string>
+
+    <string name="queue_join_title">Join the queue</string>
+    <string name="queue_join_button">Join the queue</string>
+    <string name="queue_waiting_now">%1$d waiting now</string>
+    <string name="queue_wait_estimate">Estimated wait: about %1$d min</string>
+    <string name="queue_wait_note">The estimate counts only people in the queue, not booked appointments.</string>
+    <string name="error_queue_unavailable">The queue is not available right now.</string>
+    <string name="error_queue_failed">Could not join the queue. Try again.</string>
+
+    <string name="queue_status_title">Your place in the queue</string>
+    <string name="queue_position">You are #%1$d</string>
+    <string name="queue_next">You are next!</string>
+    <string name="queue_ahead">%1$d ahead of you</string>
+    <string name="queue_in_service">It is your turn. Please come in.</string>
+    <string name="queue_finished">All done. Thank you!</string>
+    <string name="queue_left">You left the queue.</string>
+    <string name="queue_no_show">You were marked as not present.</string>
+    <string name="queue_leave">Leave the queue</string>
+    <string name="queue_leave_title">Leave the queue?</string>
+    <string name="queue_leave_message">You will lose your place.</string>
+    <string name="queue_stay">Stay</string>
+    <string name="queue_back_home">Back to home</string>
+    <string name="queue_not_found">Queue ticket not found.</string>
+    <string name="error_leave_failed">Could not leave the queue. Try again.</string>
+
+    <string name="home_view_map">View on map</string>
+    <string name="home_directions">Get directions</string>
+    <string name="shop_map_title">Shop location</string>
+    <string name="map_no_location">The shop has not set its map location yet.</string>
+    <string name="map_no_key">The map key is missing. Add TOMTOM_API_KEY to local.properties (see MAPS_SETUP.md) and rebuild.</string>
+</resources>

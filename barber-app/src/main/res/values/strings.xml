@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_outside_area">This place is outside Dilla city. The shop must be inside Dilla.</string>
+    <string name="error_location_outside">Your current location is about %1$d km from Dilla city, so it cannot be used. If you are using an emulator, set its location to Dilla.</string>
+    <string name="error_location_off">Location is turned off. Turn it on in the phone settings, then try again.</string>
+    <string name="picker_open_settings">Open settings</string>
+    <string name="login_title">Barber login</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Password</string>
+    <string name="login_button">Log in</string>
+    <string name="error_empty_fields">Enter your email and password.</string>
+    <string name="error_wrong_credentials">Wrong email or password.</string>
+    <string name="error_no_internet">No internet connection. Try again.</string>
+    <string name="error_not_barber">This account is not the barber account.</string>
+    <string name="error_unknown">Something went wrong. Try again.</string>
+
+    <string name="tab_today">Today</string>
+    <string name="tab_styles">Styles</string>
+    <string name="tab_settings">Settings</string>
+    <string name="placeholder_today">Today dashboard (coming next)</string>
+    <string name="placeholder_styles">Styles catalog (coming next)</string>
+    <string name="placeholder_settings">Settings (coming next)</string>
+    <string name="logout">Log out</string>
+
+    <string name="back">Back</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+
+    <string name="settings_profile">Shop profile</string>
+    <string name="settings_hours">Working hours</string>
+
+    <string name="profile_title">Shop profile</string>
+    <string name="profile_name">Shop name</string>
+    <string name="profile_phone">Phone</string>
+    <string name="profile_address">Address</string>
+    <string name="error_name_required">Enter the shop name.</string>
+    <string name="error_save_failed">Could not save. Check your internet and try again.</string>
+
+    <string name="hours_title">Working hours</string>
+    <string name="hours_slot_step">Time slot length</string>
+    <string name="hours_minutes">%1$d min</string>
+    <string name="hours_open">Opens</string>
+    <string name="hours_close">Closes</string>
+    <string name="hours_break">Break</string>
+    <string name="hours_break_start">Break from</string>
+    <string name="hours_break_end">Break to</string>
+    <string name="hours_closed">Closed</string>
+    <string name="error_invalid_times">Check the times: opening must be before closing, and the break must be inside opening hours.</string>
+
+    <string name="styles_empty">No styles yet. Tap + to add your first hairstyle.</string>
+    <string name="add_style">Add style</string>
+    <string name="style_price_format">%1$d birr</string>
+    <string name="style_duration_format">%1$d min</string>
+    <string name="style_inactive">Hidden</string>
+
+    <string name="style_new_title">Add style</string>
+    <string name="style_edit_title">Edit style</string>
+    <string name="style_name">Style name</string>
+    <string name="style_price">Price (birr)</string>
+    <string name="style_duration">Duration (minutes)</string>
+    <string name="style_photo_choose">Choose photo</string>
+    <string name="style_photo_change">Change photo</string>
+    <string name="style_face_shapes">Suits these face shapes</string>
+    <string name="style_active">Available to customers</string>
+    <string name="style_delete">Delete style</string>
+    <string name="style_delete_title">Delete this style?</string>
+    <string name="style_delete_message">Existing bookings keep their own copy of this style. Customers will no longer see it.</string>
+    <string name="delete">Delete</string>
+    <string name="error_style_name">Enter the style name.</string>
+    <string name="error_price_invalid">Enter a price in birr.</string>
+    <string name="error_duration_invalid">Enter a duration between 5 and 480 minutes.</string>
+    <string name="error_photo_failed">Could not read that photo. Try another one.</string>
+
+    <string name="face_oval">Oval</string>
+    <string name="face_round">Round</string>
+    <string name="face_square">Square</string>
+    <string name="face_oblong">Oblong</string>
+    <string name="face_heart">Heart</string>
+
+    <string name="today_label">Today</string>
+    <string name="prev_day">Previous day</string>
+    <string name="next_day">Next day</string>
+    <string name="today_open_switch">Shop open today</string>
+    <string name="today_bookings">Bookings</string>
+    <string name="today_done">Done</string>
+    <string name="today_earned">Earned</string>
+    <string name="today_earned_birr">Earned (birr)</string>
+    <string name="today_empty">No bookings this day.</string>
+    <string name="money_format">%1$d birr</string>
+
+    <string name="status_booked">Booked</string>
+    <string name="status_arrived">Arrived</string>
+    <string name="status_in_service">In service</string>
+    <string name="status_done">Done</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_no_show">No-show</string>
+
+    <string name="appt_title">Booking</string>
+    <string name="appt_not_found">Booking not found.</string>
+    <string name="appt_call">Call</string>
+    <string name="appt_sms">SMS</string>
+    <string name="action_arrived">Customer arrived</string>
+    <string name="action_start">Start service</string>
+    <string name="action_done">Mark done</string>
+    <string name="action_no_show">No-show</string>
+    <string name="action_cancel">Cancel booking</string>
+    <string name="cancel_title">Cancel this booking?</string>
+    <string name="cancel_message">The time will become free for other customers.</string>
+    <string name="keep_booking">Keep</string>
+    <string name="today_closed_note">Closed: customers cannot book today. Existing bookings stay until you cancel them.</string>
+
+    <string name="queue_tab">Queue</string>
+    <string name="appointments_tab">Appointments</string>
+    <string name="stat_waiting">Waiting</string>
+    <string name="queue_open_switch">Queue open</string>
+    <string name="queue_empty">Nobody in the queue.</string>
+    <string name="queue_finished">Finished</string>
+    <string name="queue_start">Start</string>
+    <string name="queue_done">Done</string>
+    <string name="queue_no_show">No-show</string>
+    <string name="queue_notify">Notify</string>
+    <string name="sms_text">It is almost your turn at %1$s. Please come in.</string>
+    <string name="queue_status_waiting">Waiting</string>
+    <string name="queue_status_in_service">In service</string>
+    <string name="queue_status_done">Done</string>
+    <string name="queue_status_left">Left</string>
+    <string name="queue_status_no_show">No-show</string>
+    <string name="walkin_add">Add walk-in</string>
+    <string name="walkin_title">Add walk-in customer</string>
+    <string name="walkin_name">Name</string>
+    <string name="walkin_phone">Phone (optional)</string>
+    <string name="walkin_choose_style">Style</string>
+    <string name="walkin_no_styles">Add a style first (Styles tab).</string>
+
+    <string name="location_section">Shop location</string>
+    <string name="location_none">No map location yet. Customers will not see a map.</string>
+    <string name="location_saved">Map location saved</string>
+    <string name="location_set_button">Set shop location on map</string>
+    <string name="location_change_button">Change shop location</string>
+
+    <string name="picker_title">Shop location</string>
+    <string name="picker_search_label">Search an address or place</string>
+    <string name="picker_search">Search</string>
+    <string name="picker_no_results">No results. Try another search or tap the map.</string>
+    <string name="picker_use_current">Use my current location</string>
+    <string name="picker_hint">Tap the map or drag the pin to set the exact spot.</string>
+    <string name="picker_address">Address (you can edit it)</string>
+    <string name="picker_resolving">Finding the address…</string>
+    <string name="picker_save">Save location</string>
+    <string name="picker_no_key">The map key is missing. Add TOMTOM_API_KEY to local.properties (see MAPS_SETUP.md) and rebuild.</string>
+    <string name="error_no_pin">Choose a spot on the map first.</string>
+    <string name="error_location_denied">Location permission was denied. You can still search or tap the map.</string>
+    <string name="error_location_failed">Could not get your location. Turn on GPS and try again.</string>
+    <string name="error_search_failed">Search failed. Check your internet and try again.</string>
+
+    <string name="settings_blocked">Blocked times</string>
+    <string name="blocked_title">Blocked times</string>
+    <string name="blocked_empty">No blocked times. Block lunch, prayer time or days off here, and customers cannot book them.</string>
+    <string name="blocked_add">Add blocked time</string>
+    <string name="blocked_delete_title">Remove this blocked time?</string>
+    <string name="blocked_delete_message">Customers will be able to book that time again.</string>
+    <string name="remove">Remove</string>
+    <string name="block_reason_none">No reason given</string>
+
+    <string name="add_block_title">Add blocked time</string>
+    <string name="block_from_date">From date</string>
+    <string name="block_until_date">Until date</string>
+    <string name="block_all_day">All day</string>
+    <string name="block_from">From</string>
+    <string name="block_to">To</string>
+    <string name="block_reason">Reason (optional)</string>
+    <string name="block_save">Save</string>
+    <string name="error_block_range">The end must be after the start.</string>
+    <string name="error_block_past">That time is already over.</string>
+    <string name="block_conflict_title">Bookings in this period</string>
+    <string name="block_conflict_message">%1$d booking(s) fall inside this period. They will not be cancelled automatically. Add the block anyway?</string>
+    <string name="block_add_anyway">Add anyway</string>
+
+    <string name="appt_late">Late %1$d min</string>
+    <string name="appt_no_show_title">Mark as no-show?</string>
+    <string name="appt_no_show_message">%1$s did not come. The booked time will be freed for other customers. This cannot be undone.</string>
+    <string name="appt_no_show_count">Earlier no-shows: %1$d</string>
+</resources>

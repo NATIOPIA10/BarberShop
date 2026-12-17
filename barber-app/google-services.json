@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "792091595581",
+    "firebase_url": "https://barbershop-d630d-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "barbershop-d630d",
+    "storage_bucket": "barbershop-d630d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:792091595581:android:3fd9b3f7645b3171bdab54",
+        "android_client_info": {
+          "package_name": "com.natiopia.queue.barber"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCA7fTRVG4JQDU4Ojm4LqAmO4kcDgiejR4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:792091595581:android:23509d36981aba86bdab54",
+        "android_client_info": {
+          "package_name": "com.natiopia.queue.customer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCA7fTRVG4JQDU4Ojm4LqAmO4kcDgiejR4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

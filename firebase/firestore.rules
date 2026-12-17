@@ -1,0 +1,133 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() { return request.auth != null; }
+
+    // The barber's UID lives in config/barber {uid: "..."}. Nobody can write it from the app,
+    // and only the barber can read it. Create that document in the Firebase console.
+    function isBarber() {
+      return signedIn() &&
+             request.auth.uid == get(/databases/$(database)/documents/config/barber).data.uid;
+    }
+
+    // Ethiopia is UTC+3 all year, so local day = UTC time + 3 hours.
+    function localDayNumber(millis) {
+      let t = timestamp.value(millis + 10800000);
+      return t.year() * 10000 + t.month() * 100 + t.day();
+    }
+
+    // The barber can close the shop for a day: shop/main.closedDay = yyyymmdd.
+    function shopOpenOnDay(startTime) {
+      let shop = get(/databases/$(database)/documents/shop/main).data;
+      return !('closedDay' in shop) || shop.closedDay != localDayNumber(startTime);
+    }
+
+    // Customers may cancel only until shop/main.cancelCutoffMin (default 60) before the start.
+    function cancelStillAllowed() {
+      let shop = get(/databases/$(database)/documents/shop/main).data;
+      return request.time.toMillis() <= resource.data.startTime - shop.get('cancelCutoffMin', 60) * 60000;
+    }
+
+    // Joining the queue: not while the shop is closed today and not while the barber paused the queue.
+    function queueAllowed() {
+      let shop = get(/databases/$(database)/documents/shop/main).data;
+      return !shop.get('queuePaused', false) && shopOpenOnDay(request.time.toMillis());
+    }
+
+    // Customers cannot invent prices: price must equal the style's current price.
+    function priceMatches(d) {
+      return d.price == get(/databases/$(database)/documents/styles/$(d.styleId)).data.price;
+    }
+
+    // ---------- config: only the barber can read it (this is the barber app's role check) ----------
+    match /config/{doc} {
+      allow read: if isBarber();
+      allow write: if false;
+    }
+
+    // ---------- shop info, styles, blocked times ----------
+    match /shop/{doc} {
+      allow read: if true;
+      allow write: if isBarber();
+    }
+    match /styles/{id} {
+      allow read: if true;
+      allow write: if isBarber();
+    }
+    match /blockedTimes/{id} {
+      allow read: if signedIn();
+      allow write: if isBarber();
+    }
+
+    // ---------- slots: one doc per occupied time step (prevents double booking) ----------
+    match /slots/{slotId} {
+      allow read: if signedIn();
+      allow create: if isBarber() ||
+        (signedIn() &&
+         request.resource.data.keys().hasOnly(['appointmentId', 'ownerUid']) &&
+         request.resource.data.ownerUid == request.auth.uid);
+      allow update: if false;
+      allow delete: if isBarber() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+    }
+
+    // ---------- appointments (contain name and phone: private) ----------
+    match /appointments/{id} {
+      allow read: if isBarber() || (signedIn() && resource.data.customerUid == request.auth.uid);
+      allow create: if isBarber() ||
+        (signedIn() &&
+         request.resource.data.customerUid == request.auth.uid &&
+         request.resource.data.status == 'BOOKED' &&
+         priceMatches(request.resource.data) &&
+         shopOpenOnDay(request.resource.data.startTime));
+      allow update: if isBarber() ||
+        (signedIn() &&
+         resource.data.customerUid == request.auth.uid &&
+         resource.data.status == 'BOOKED' &&
+         request.resource.data.status == 'CANCELLED' &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) &&
+         cancelStillAllowed());
+      allow delete: if false;
+    }
+
+    // ---------- queue (private) and queueBoard (public, no personal data) ----------
+    match /queue/{id} {
+      allow read: if isBarber() || (signedIn() && resource.data.customerUid == request.auth.uid);
+      allow create: if isBarber() ||
+        (signedIn() &&
+         request.resource.data.customerUid == request.auth.uid &&
+         request.resource.data.status == 'WAITING' &&
+         priceMatches(request.resource.data) &&
+         queueAllowed());
+      allow update: if isBarber() ||
+        (signedIn() &&
+         resource.data.customerUid == request.auth.uid &&
+         request.resource.data.status == 'LEFT' &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+      allow delete: if false;
+    }
+    match /queueBoard/{id} {
+      allow read: if signedIn();
+      allow create: if isBarber() ||
+        (signedIn() &&
+         request.resource.data.ownerUid == request.auth.uid &&
+         request.resource.data.status == 'WAITING' &&
+         queueAllowed());
+      allow update: if isBarber() ||
+        (signedIn() &&
+         resource.data.ownerUid == request.auth.uid &&
+         request.resource.data.status == 'LEFT' &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+      allow delete: if false;
+    }
+
+    // ---------- daily ticket counter: counters/{yyyyMMdd} {last: n} ----------
+    match /counters/{day} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.last == 1;
+      allow update: if signedIn() && request.resource.data.last == resource.data.last + 1;
+      allow delete: if false;
+    }
+  }
+}
